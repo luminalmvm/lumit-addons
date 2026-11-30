@@ -27,6 +27,7 @@ ARCH_TASK = {
     "rife": "synthesis",
     "depth-anything": "depth",
     "depth-anything-3": "depth",
+    "depth-pro": "depth",
     "rvm": "matte",
     "birefnet": "matte",
     "sam2": "segmentation",
@@ -40,7 +41,7 @@ DEPTH_KINDS = {"inverse-relative", "metric", "distance"}
 TOP_KEYS = {
     "format", "id", "kind", "name", "version", "summary", "notes", "licence",
     "licence_url", "homepage", "size", "requires", "platforms", "model",
-    "supersedes",
+    "supersedes", "non_commercial",
 }
 TOP_REQUIRED = [
     "format", "id", "kind", "name", "version", "summary", "licence", "size",
@@ -105,19 +106,20 @@ def triple(value):
 # declares, and the shape its value takes. The engine's own reader drops a key
 # it has no field for without a word, so it cannot report a catalogue that has
 # drifted away from it and this table is the only thing that can.
+DEPTH_KEYS = {
+    "file": text, "input": text, "output": text, "size": count,
+    "multiple": count, "mean": triple, "std": triple, "output_kind": text,
+    "fixed": lambda v: isinstance(v, list) and len(v) == 2 and all(count(x) for x in v),
+}
+
 MODEL_KEYS = {
     "rife": {
         "file": text, "img0": text, "img1": text, "timestep": text,
         "output": text, "multiple": count,
     },
-    "depth-anything": {
-        "file": text, "input": text, "output": text, "size": count,
-        "multiple": count, "mean": triple, "std": triple, "output_kind": text,
-    },
-    "depth-anything-3": {
-        "file": text, "input": text, "output": text, "size": count,
-        "multiple": count, "mean": triple, "std": triple, "output_kind": text,
-    },
+    "depth-anything": DEPTH_KEYS,
+    "depth-anything-3": DEPTH_KEYS,
+    "depth-pro": DEPTH_KEYS,
     "rvm": {
         "file": text, "src": text, "state_in": names(4), "state_out": names(4),
         "downsample": text, "foreground": text, "matte": text,
@@ -239,7 +241,11 @@ def check_manifest(m, ids, p):
     if not p.want(where, not missing, f"missing keys: {', '.join(missing)}"):
         return
 
-    p.want(where, m["format"] == 1, f"format is {m['format']!r}, not 1")
+    # A non-commercial pack is format 2, so a build that cannot ask about it first leaves it out.
+    nc = m.get("non_commercial", False)
+    p.want(where, isinstance(nc, bool), "non_commercial is not true or false")
+    want = 2 if nc is True else 1
+    p.want(where, m["format"] == want, f"format is {m['format']!r}, not {want}")
     p.want(where, text(m["id"]) and ID.match(m["id"]) and len(m["id"]) <= 64,
            "id must be lowercase letters, digits and hyphens, 64 at most")
     p.want(where, m["kind"] in KINDS, f"kind is {m['kind']!r}, not runtime or model")

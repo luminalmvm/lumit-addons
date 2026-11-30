@@ -6,8 +6,8 @@ replaces Depth Anything V2 Small, and it runs first when both are installed.
 
 The files are the ONNX export from the `onnx-community/depth-anything-v3-small` model
 page, pinned to one revision. Depth Anything 3 Small carries its own Apache-2.0 licence
-and is trained on public academic datasets. The larger Depth Anything 3 models are not
-listed: Giant and Large are CC BY-NC.
+and is trained on public academic datasets. Base and Large are listed too. Giant has
+no ONNX export yet.
 
 The weights sit in two files. `model.onnx` is the graph and `model.onnx_data` holds the
 numbers, and the graph finds them by that name, so both stay together in the folder.
