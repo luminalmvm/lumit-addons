@@ -1,0 +1,41 @@
+{
+  "format": 2,
+  "id": "depth-pro-2-b",
+  "kind": "model",
+  "name": "Depth Pro 2 B",
+  "version": "1.0",
+  "summary": "A depth map with sharp edges from a single frame",
+  "non_commercial": true,
+  "notes": "Apple's licence allows non-commercial research and academic use only.",
+  "licence": "Apple ML Research Model License",
+  "licence_url": "https://github.com/apple-aiml-research/ml-depth-pro-2/blob/main/LICENSE_MODEL",
+  "homepage": "https://github.com/apple-aiml-research/ml-depth-pro-2",
+  "size": 251770209,
+  "requires": ["runtime"],
+  "platforms": {
+    "any": {
+      "downloads": [
+        {
+          "url": "https://huggingface.co/christianengel/DepthPro2-focal-ONNX/resolve/6c30780e77abef86e29235b5b0841a77eea8c4f9/onnx/384x672/auto_b_fp16.onnx",
+          "sha256": "8787981bdefa470316c6b03748734197c926d6752dba57307bc2c8ed8f6893dd",
+          "size": 251770209,
+          "unpack": "file",
+          "dest": "model.onnx"
+        }
+      ]
+    }
+  },
+  "model": {
+    "task": "depth",
+    "arch": "depth-pro",
+    "file": "model.onnx",
+    "input": "pixel_values",
+    "output": "depth_meters",
+    "size": 672,
+    "multiple": 32,
+    "mean": [0.0, 0.0, 0.0],
+    "std": [1.0, 1.0, 1.0],
+    "output_kind": "distance",
+    "fixed": [384, 672]
+  }
+}

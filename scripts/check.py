@@ -27,6 +27,7 @@ ARCH_TASK = {
     "rife": "synthesis",
     "depth-anything": "depth",
     "depth-anything-3": "depth",
+    "depth-pro": "depth",
     "rvm": "matte",
     "birefnet": "matte",
     "sam2": "segmentation",
@@ -105,19 +106,20 @@ def triple(value):
 # declares, and the shape its value takes. The engine's own reader drops a key
 # it has no field for without a word, so it cannot report a catalogue that has
 # drifted away from it and this table is the only thing that can.
+DEPTH_KEYS = {
+    "file": text, "input": text, "output": text, "size": count,
+    "multiple": count, "mean": triple, "std": triple, "output_kind": text,
+    "fixed": lambda v: isinstance(v, list) and len(v) == 2 and all(count(x) for x in v),
+}
+
 MODEL_KEYS = {
     "rife": {
         "file": text, "img0": text, "img1": text, "timestep": text,
         "output": text, "multiple": count,
     },
-    "depth-anything": {
-        "file": text, "input": text, "output": text, "size": count,
-        "multiple": count, "mean": triple, "std": triple, "output_kind": text,
-    },
-    "depth-anything-3": {
-        "file": text, "input": text, "output": text, "size": count,
-        "multiple": count, "mean": triple, "std": triple, "output_kind": text,
-    },
+    "depth-anything": DEPTH_KEYS,
+    "depth-anything-3": DEPTH_KEYS,
+    "depth-pro": DEPTH_KEYS,
     "rvm": {
         "file": text, "src": text, "state_in": names(4), "state_out": names(4),
         "downsample": text, "foreground": text, "matte": text,
