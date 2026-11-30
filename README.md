@@ -44,8 +44,9 @@ pull request. Pass `--fetch` to download each file and check its size and hash a
 which takes a while, and `--only <id>` to narrow that to one addon.
 
 What gets in is an analysis model doing one of the six tasks, under a licence anyone
-can read. A pack under a non-commercial licence is not listed, and anything generative
-is refused.
+can read. Anything generative is refused. A pack under a non-commercial licence sets
+`"non_commercial": true` and `"format": 2`. Lumit asks before installing it, and builds
+too old to ask leave it out of the list.
 
 ## Licence
 

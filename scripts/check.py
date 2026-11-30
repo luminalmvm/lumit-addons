@@ -40,7 +40,7 @@ DEPTH_KINDS = {"inverse-relative", "metric", "distance"}
 TOP_KEYS = {
     "format", "id", "kind", "name", "version", "summary", "notes", "licence",
     "licence_url", "homepage", "size", "requires", "platforms", "model",
-    "supersedes",
+    "supersedes", "non_commercial",
 }
 TOP_REQUIRED = [
     "format", "id", "kind", "name", "version", "summary", "licence", "size",
@@ -239,7 +239,11 @@ def check_manifest(m, ids, p):
     if not p.want(where, not missing, f"missing keys: {', '.join(missing)}"):
         return
 
-    p.want(where, m["format"] == 1, f"format is {m['format']!r}, not 1")
+    # A non-commercial pack is format 2, so a build that cannot ask about it first leaves it out.
+    nc = m.get("non_commercial", False)
+    p.want(where, isinstance(nc, bool), "non_commercial is not true or false")
+    want = 2 if nc is True else 1
+    p.want(where, m["format"] == want, f"format is {m['format']!r}, not {want}")
     p.want(where, text(m["id"]) and ID.match(m["id"]) and len(m["id"]) <= 64,
            "id must be lowercase letters, digits and hyphens, 64 at most")
     p.want(where, m["kind"] in KINDS, f"kind is {m['kind']!r}, not runtime or model")
