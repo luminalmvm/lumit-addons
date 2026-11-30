@@ -204,6 +204,62 @@
       }
     },
     {
+      "format": 2,
+      "id": "depth-anything-3-large",
+      "kind": "model",
+      "name": "Depth Anything V3 Large",
+      "version": "1.0",
+      "summary": "The most accurate depth map from a single frame",
+      "non_commercial": true,
+      "licence": "CC-BY-NC-4.0",
+      "licence_url": "https://huggingface.co/depth-anything/DA3-LARGE",
+      "homepage": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "size": 1382834686,
+      "requires": [
+        "runtime"
+      ],
+      "platforms": {
+        "any": {
+          "downloads": [
+            {
+              "url": "https://huggingface.co/onnx-community/depth-anything-v3-large/resolve/d72462fef85c16988145b33cb5f9a3488ce93a58/onnx/model.onnx",
+              "sha256": "2c02d70b301b4b51c357e7f04c371e27b5d4a5520a0ef11b8c657627e86b4a7e",
+              "size": 1093118,
+              "unpack": "file",
+              "dest": "model.onnx"
+            },
+            {
+              "url": "https://huggingface.co/onnx-community/depth-anything-v3-large/resolve/d72462fef85c16988145b33cb5f9a3488ce93a58/onnx/model.onnx_data",
+              "sha256": "3aee647d45b208cbff14f4a738737a4bd9f9e5fbce2c48e7a6db311ea807060c",
+              "size": 1381741568,
+              "unpack": "file",
+              "dest": "model.onnx_data"
+            }
+          ]
+        }
+      },
+      "model": {
+        "task": "depth",
+        "arch": "depth-anything-3",
+        "file": "model.onnx",
+        "input": "pixel_values",
+        "output": "predicted_depth",
+        "size": 504,
+        "multiple": 14,
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "output_kind": "distance"
+      }
+    },
+    {
       "format": 1,
       "id": "depth-anything-3-small",
       "kind": "model",
