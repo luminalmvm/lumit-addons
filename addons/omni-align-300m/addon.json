@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "omni-align-300m",
+  "kind": "model",
+  "name": "Omnilingual CTC 300M v2",
+  "version": "1.0",
+  "summary": "Word timing for Macedonian, Malay and Persian",
+  "licence": "Apache-2.0",
+  "licence_url": "https://huggingface.co/iljab/omniASR-CTC-300M-v2",
+  "homepage": "https://huggingface.co/iljab/omniASR-CTC-300M-v2",
+  "size": 1304524424,
+  "requires": [
+    "runtime"
+  ],
+  "platforms": {
+    "any": {
+      "downloads": [
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/omni-align-300m-1.0/alignment.onnx",
+          "sha256": "b9ec7092b4e63ac50b6f563014569be8f8351334f0a992a6d82342b6463ee674",
+          "size": 1304349421,
+          "unpack": "file",
+          "dest": "alignment.onnx"
+        },
+        {
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size": 11358,
+          "unpack": "file",
+          "dest": "LICENSE.txt"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/omni-align-300m-1.0/NOTICE.txt",
+          "sha256": "a52929eabb91905805a9e4fb54289132dc14b600a75888bfe37406e6f5628543",
+          "size": 177,
+          "unpack": "file",
+          "dest": "NOTICE.txt"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/omni-align-300m-1.0/vocab.json",
+          "sha256": "e5de0076de655b257be60ac2ee03f2cd9c7e73b5900bff41bfd35c11d5ac5471",
+          "size": 163468,
+          "unpack": "file",
+          "dest": "vocab.json"
+        }
+      ]
+    }
+  },
+  "model": {
+    "task": "alignment",
+    "arch": "omni-align"
+  }
+}

@@ -17,7 +17,7 @@ from pathlib import Path
 import build_index
 
 KINDS = {"runtime", "model"}
-TASKS = {"synthesis", "depth", "matte", "segmentation", "speech", "voice"}
+TASKS = {"synthesis", "depth", "matte", "segmentation", "speech", "voice", "alignment"}
 PLATFORMS = {"windows-x86_64", "macos-aarch64", "macos-x86_64", "linux-x86_64", "any"}
 UNPACKS = {"file", "zip", "tar.gz"}
 
@@ -34,6 +34,11 @@ ARCH_TASK = {
     "cohere": "speech",
     "giga-am": "speech",
     "parakeet": "speech",
+    "nemotron": "alignment",
+    "qwen-large": "speech",
+    "qwen-small": "speech",
+    "qwen-align": "alignment",
+    "omni-align": "alignment",
     "whisper": "speech",
     "deep-filter": "voice",
 }
@@ -140,6 +145,11 @@ MODEL_KEYS = {
     "cohere": {"nano": flag, "weights": lambda v: v in ("q4", "int8")},
     "giga-am": {},
     "parakeet": {},
+    "nemotron": {},
+    "qwen-large": {},
+    "qwen-small": {},
+    "qwen-align": {},
+    "omni-align": {},
     "whisper": {
         "encoder": text, "decoder": text, "tokenizer": text, "generation": text,
         "config": text, "translates": flag, "vad": text, "voices": text,
@@ -239,6 +249,16 @@ def check_model(model, where, dests, p):
             files.append("encoder_model_q4.onnx_data_1")
     elif arch == "giga-am":
         files.extend(["v4_ctc.fp16.onnx", "v4_ctc_vocab.txt", "v4_ctc_e2e_vocab.txt", "vad.onnx"])
+    elif arch in ("qwen-large", "qwen-small", "qwen-align"):
+        files.extend(["pieces.json", "encoder.onnx", "decoder.onnx"])
+        files.append("boundary.onnx" if arch == "qwen-align" else "silero_vad.onnx")
+    elif arch == "omni-align":
+        files.extend(["alignment.onnx", "vocab.json"])
+    elif arch == "nemotron":
+        files.extend(["tokenizer.model", "features.bin"])
+        files.extend(f"enc{i}.onnx" for i in range(0, 31, 5))
+        files.extend(f"{head}.onnx" for head in
+                     ("ctc", "start", "end", "dense", "startfusion", "endfusion"))
     elif arch == "parakeet":
         files.extend(["encoder-model.int8.onnx", "decoder_joint-model.int8.onnx",
                       "nemo128.onnx", "vocab.txt", "silero_vad.onnx"])
