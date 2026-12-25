@@ -826,6 +826,73 @@
     },
     {
       "format": 1,
+      "id": "nemotron-diarization",
+      "kind": "model",
+      "name": "Speaker Diarization",
+      "version": "1.0",
+      "summary": "Identify speakers and separate overlapping dialogue",
+      "licence": "OpenMDW-1.1 AND MIT AND Apache-2.0",
+      "licence_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
+      "homepage": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
+      "size": 457458731,
+      "requires": [
+        "runtime"
+      ],
+      "platforms": {
+        "any": {
+          "downloads": [
+            {
+              "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-diarization-1.0/diarization.onnx",
+              "sha256": "d017a28fa7a44893684d42f87a27e74fe7b7390b20412e11787fe64e5a538d09",
+              "size": 400410086,
+              "unpack": "file",
+              "dest": "diarization.onnx"
+            },
+            {
+              "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-diarization-1.0/sr-corrnet.onnx",
+              "sha256": "d4ccd46a42c098b710dd5a84a76fd4bf5ddc5b8be0d0f7eb10976381c0b11ae1",
+              "size": 30332564,
+              "unpack": "file",
+              "dest": "sr-corrnet.onnx"
+            },
+            {
+              "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-diarization-1.0/features.bin",
+              "sha256": "962233ca2063c6d097f6a9f6d6f82a51a56843e622744223638a6c6fc054ac8b",
+              "size": 218392,
+              "unpack": "file",
+              "dest": "features.bin"
+            },
+            {
+              "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-diarization-1.0/sr-licence.txt",
+              "sha256": "6710d9240d593a3f100ac153f89fdf1a5ee1ea5c4e2a05ca26b6ed6c56790bef",
+              "size": 1069,
+              "unpack": "file",
+              "dest": "sr-licence.txt"
+            },
+            {
+              "url": "https://github.com/luminalmvm/lumit-addons/releases/download/eres2net-2024-10-14/3dspeaker_speech_eres2net_sv_en_voxceleb_16k.onnx",
+              "sha256": "c59158379255ad66e161679cca6af8d52d51e389e3224ab7d7a7baae295c2db5",
+              "size": 26485263,
+              "unpack": "file",
+              "dest": "eres2net.onnx"
+            },
+            {
+              "url": "https://github.com/luminalmvm/lumit-addons/releases/download/eres2net-2024-10-14/LICENSE-3D-Speaker.txt",
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+              "size": 11357,
+              "unpack": "file",
+              "dest": "LICENSE-3D-Speaker.txt"
+            }
+          ]
+        }
+      },
+      "model": {
+        "task": "diarization",
+        "arch": "diarization"
+      }
+    },
+    {
+      "format": 1,
       "id": "omni-align-300m",
       "kind": "model",
       "name": "Omnilingual CTC 300M v2",

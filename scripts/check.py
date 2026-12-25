@@ -17,7 +17,7 @@ from pathlib import Path
 import build_index
 
 KINDS = {"runtime", "model"}
-TASKS = {"synthesis", "depth", "matte", "segmentation", "speech", "voice", "alignment"}
+TASKS = {"synthesis", "depth", "matte", "segmentation", "speech", "voice", "alignment", "diarization"}
 PLATFORMS = {"windows-x86_64", "macos-aarch64", "macos-x86_64", "linux-x86_64", "any"}
 UNPACKS = {"file", "zip", "tar.gz"}
 
@@ -35,6 +35,7 @@ ARCH_TASK = {
     "giga-am": "speech",
     "parakeet": "speech",
     "nemotron": "alignment",
+    "diarization": "diarization",
     "qwen-large": "speech",
     "qwen-small": "speech",
     "qwen-align": "alignment",
@@ -146,6 +147,7 @@ MODEL_KEYS = {
     "giga-am": {},
     "parakeet": {},
     "nemotron": {},
+    "diarization": {},
     "qwen-large": {},
     "qwen-small": {},
     "qwen-align": {},
@@ -259,6 +261,9 @@ def check_model(model, where, dests, p):
         files.extend(f"enc{i}.onnx" for i in range(0, 31, 5))
         files.extend(f"{head}.onnx" for head in
                      ("ctc", "start", "end", "dense", "startfusion", "endfusion"))
+    elif arch == "diarization":
+        files.extend(["diarization.onnx", "features.bin", "eres2net.onnx",
+                      "sr-corrnet.onnx", "sr-licence.txt"])
     elif arch == "parakeet":
         files.extend(["encoder-model.int8.onnx", "decoder_joint-model.int8.onnx",
                       "nemo128.onnx", "vocab.txt", "silero_vad.onnx"])
