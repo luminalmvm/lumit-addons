@@ -10,7 +10,6 @@ import hashlib
 import json
 import re
 import sys
-import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -214,7 +213,7 @@ def check_model(model, where, dests, p):
     if not p.want(where, isinstance(model, dict), "model is not an object"):
         return
     task = model.get("task")
-    p.want(where, task in TASKS, f"task is {task!r}, not one of the six")
+    p.want(where, task in TASKS, f"unknown model task {task!r}")
     arch = model.get("arch")
     if not p.want(where, arch in ARCHS,
                   f"arch is {arch!r}, which the engine has no code for"):
@@ -361,24 +360,51 @@ def check_index(p):
         p.say("index.json", "does not match the folders, run scripts/build_index.py")
 
 
-def fetch(url, size, sha256):
-    """Pull the file down and hand back what is wrong with it, if anything."""
+def check_stream(stream, size, sha256):
     digest = hashlib.sha256()
     got = 0
-    request = urllib.request.Request(url, headers={"User-Agent": "lumit-addons-check"})
-    with urllib.request.urlopen(request) as response, tempfile.TemporaryFile() as tmp:
-        while True:
-            chunk = response.read(CHUNK)
-            if not chunk:
-                break
-            tmp.write(chunk)
-            digest.update(chunk)
-            got += len(chunk)
+    while chunk := stream.read(CHUNK):
+        digest.update(chunk)
+        got += len(chunk)
     if got != size:
         return f"is {got} bytes, the manifest says {size}"
     if digest.hexdigest() != sha256:
         return f"hashes to {digest.hexdigest()}, the manifest says {sha256}"
     return None
+
+
+def check_release(folder, manifests, p):
+    prefix = f"https://github.com/luminalmvm/lumit-addons/releases/download/{folder.name}/"
+    files = {}
+    for m in manifests:
+        for block in m["platforms"].values():
+            for d in downloads(block):
+                if d["url"].startswith(prefix):
+                    name = d["url"][len(prefix):]
+                    pin = d["size"], d["sha256"]
+                    p.want(folder, files.setdefault(name, pin) == pin, f"conflicting pins for {name}")
+    if not p.want(folder, files, "no manifest uses this release tag"):
+        return
+    try:
+        for path in folder.iterdir():
+            pin = files.pop(path.name, None)
+            if not p.want(path, pin, "unexpected file in release"):
+                continue
+            if not p.want(path, path.is_file() and not path.is_symlink(), "expected a regular file"):
+                continue
+            with path.open("rb") as stream:
+                wrong = check_stream(stream, *pin)
+            if wrong:
+                p.say(path, wrong)
+    except OSError as e:
+        p.say(folder, str(e))
+        return
+    for name in sorted(files):
+        p.say(folder, f"missing {name}")
+
+
+def downloads(block):
+    return block["downloads"] + block.get("cuda", {}).get("downloads", [])
 
 
 def check_files(manifests, only, p):
@@ -387,10 +413,12 @@ def check_files(manifests, only, p):
             continue
         where = f"addons/{m.get('id', '?')}/addon.json"
         for block in m.get("platforms", {}).values():
-            for d in block.get("downloads", []) + block.get("cuda", {}).get("downloads", []):
+            for d in downloads(block):
                 print(f"  fetching {d['url']}")
                 try:
-                    wrong = fetch(d["url"], d["size"], d["sha256"])
+                    request = urllib.request.Request(d["url"], headers={"User-Agent": "lumit-addons-check"})
+                    with urllib.request.urlopen(request) as response:
+                        wrong = check_stream(response, d["size"], d["sha256"])
                 except OSError as e:
                     wrong = f"would not download ({e})"
                 if wrong:
@@ -403,6 +431,8 @@ def main():
                         help="download every file and check its size and hash")
     parser.add_argument("--only", default="",
                         help="comma separated addon ids to fetch, when --fetch is on")
+    parser.add_argument("--release", type=Path, nargs="+", metavar="FOLDER",
+                        help="verify local release folders named after their tags")
     args = parser.parse_args()
 
     p = Problems()
@@ -433,7 +463,11 @@ def main():
     if len(manifests) == len(folders):
         check_index(p)
 
-    if args.fetch:
+    if not p.lines:
+        for folder in args.release or []:
+            check_release(folder, manifests, p)
+
+    if args.fetch and not p.lines:
         only = {x for x in args.only.split(",") if x}
         unknown = sorted(only - ids)
         if unknown:
