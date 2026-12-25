@@ -231,10 +231,6 @@ def check_model(model, where, dests, p):
 def check_manifest(m, ids, p):
     """One addon.json against the rules in the addons note."""
     where = f"addons/{m.get('id', '?')}/addon.json"
-    if not isinstance(m, dict):
-        p.say(where, "the manifest is not an object")
-        return
-
     unknown = sorted(set(m) - TOP_KEYS)
     p.want(where, not unknown, f"unknown keys: {', '.join(unknown)}")
     missing = [k for k in TOP_REQUIRED if k not in m]
@@ -356,6 +352,9 @@ def main():
         except json.JSONDecodeError as e:
             p.say(f"addons/{folder.name}/addon.json", f"will not parse ({e})")
             continue
+        if not isinstance(m, dict):
+            p.say(f"addons/{folder.name}/addon.json", "the manifest is not an object")
+            continue
         if m.get("id") != folder.name:
             p.say(f"addons/{folder.name}/addon.json",
                   f"id is {m.get('id')!r}, the folder is {folder.name!r}")
@@ -364,7 +363,8 @@ def main():
     ids = {m.get("id") for m in manifests}
     for m in manifests:
         check_manifest(m, ids, p)
-    check_index(p)
+    if len(manifests) == len(folders):
+        check_index(p)
 
     if args.fetch:
         only = {x for x in args.only.split(",") if x}
