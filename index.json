@@ -511,12 +511,12 @@
       "id": "runtime",
       "kind": "runtime",
       "name": "Model runtime",
-      "version": "1.24.4",
+      "version": "1.24.4+lumit.2",
       "summary": "ONNX Runtime and the graphics provider every model pack needs",
       "licence": "MIT",
       "licence_url": "https://github.com/microsoft/onnxruntime/blob/main/LICENSE",
       "homepage": "https://onnxruntime.ai",
-      "size": 214751266,
+      "size": 232874056,
       "requires": [],
       "platforms": {
         "windows-x86_64": {
@@ -541,8 +541,108 @@
                 "bin/x64-win/DirectML.dll": "DirectML.dll",
                 "LICENSE.txt": "LICENSE-directml.txt"
               }
+            },
+            {
+              "url": "https://files.pythonhosted.org/packages/0e/12/25312b2220bdf969a6cdc937e0faad9d6456cadbd602e88bced36f1011af/onnxruntime_ep_webgpu-0.6.0-py3-none-win_amd64.whl",
+              "sha256": "00853e242f74f4b9072e1620bce9222547c2f988265eb674b5749680c8d62fb9",
+              "size": 18122790,
+              "unpack": "zip",
+              "entries": {
+                "onnxruntime_ep_webgpu/onnxruntime_providers_webgpu.dll": "onnxruntime_providers_webgpu.dll",
+                "onnxruntime_ep_webgpu-0.6.0.dist-info/licenses/LICENSE": "LICENSE-webgpu.txt",
+                "onnxruntime_ep_webgpu-0.6.0.dist-info/licenses/ThirdPartyNotices.txt": "ThirdPartyNotices-webgpu.txt"
+              }
             }
-          ]
+          ],
+          "installed_bytes": 50257755,
+          "cuda": {
+            "downloads": [
+              {
+                "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.gpu.windows/1.24.4/microsoft.ml.onnxruntime.gpu.windows.1.24.4.nupkg",
+                "sha256": "e897a13d318483e71e1eef91005634846201ab50bc6a582ae913dc5a6ccc0240",
+                "size": 172417405,
+                "unpack": "zip",
+                "entries": {
+                  "LICENSE": "LICENSE-onnxruntime-cuda.txt",
+                  "runtimes/win-x64/native/onnxruntime_providers_cuda.dll": "onnxruntime_providers_cuda.dll"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/20/e2/fc9a0e985249d873150276d5afb02e39a66817fedbf1a385724393e505ed/nvidia_cublas_cu12-12.9.2.10-py3-none-win_amd64.whl",
+                "sha256": "623f43027d40d44ceadf0043f002bd25cf353e8f13ce90b9a87057019f560661",
+                "size": 553162896,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/cublas/bin/cublas64_12.dll": "cublas64_12.dll",
+                  "nvidia/cublas/bin/cublasLt64_12.dll": "cublasLt64_12.dll",
+                  "nvidia_cublas_cu12-12.9.2.10.dist-info/licenses/License.txt": "LICENSE-cublas.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/52/de/823919be3b9d0ccbf1f784035423c5f18f4267fb0123558d58b813c6ec86/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl",
+                "sha256": "72972ebdcf504d69462d3bcd67e7b81edd25d0fb85a2c46d3ea3517666636349",
+                "size": 76408187,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/cuda_nvrtc/bin/nvrtc-builtins64_129.dll": "nvrtc-builtins64_129.dll",
+                  "nvidia/cuda_nvrtc/bin/nvrtc64_120_0.alt.dll": "nvrtc64_120_0.alt.dll",
+                  "nvidia/cuda_nvrtc/bin/nvrtc64_120_0.dll": "nvrtc64_120_0.dll",
+                  "nvidia_cuda_nvrtc_cu12-12.9.86.dist-info/licenses/License.txt": "LICENSE-cuda-nvrtc.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/59/df/e7c3a360be4f7b93cee39271b792669baeb3846c58a4df6dfcf187a7ffab/nvidia_cuda_runtime_cu12-12.9.79-py3-none-win_amd64.whl",
+                "sha256": "8e018af8fa02363876860388bd10ccb89eb9ab8fb0aa749aaf58430a9f7c4891",
+                "size": 3591604,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/cuda_runtime/bin/cudart64_12.dll": "cudart64_12.dll",
+                  "nvidia_cuda_runtime_cu12-12.9.79.dist-info/licenses/License.txt": "LICENSE-cuda-runtime.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/3e/fe/ed733d2337cdde5af83f6520778c90d5fe6bd5e5cbca16e368e8392ae5f8/nvidia_cudnn_cu12-9.29.0.40-py3-none-win_amd64.whl",
+                "sha256": "69e3b98a4307d9981cdb9503e252a9c7d1d760ded838b5728db98b714ba97088",
+                "size": 698319054,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/cudnn/bin/cudnn64_9.dll": "cudnn64_9.dll",
+                  "nvidia/cudnn/bin/cudnn_adv64_9.dll": "cudnn_adv64_9.dll",
+                  "nvidia/cudnn/bin/cudnn_cnn64_9.dll": "cudnn_cnn64_9.dll",
+                  "nvidia/cudnn/bin/cudnn_engines_precompiled64_9.dll": "cudnn_engines_precompiled64_9.dll",
+                  "nvidia/cudnn/bin/cudnn_engines_runtime_compiled64_9.dll": "cudnn_engines_runtime_compiled64_9.dll",
+                  "nvidia/cudnn/bin/cudnn_engines_tensor_ir64_9.dll": "cudnn_engines_tensor_ir64_9.dll",
+                  "nvidia/cudnn/bin/cudnn_ext64_9.dll": "cudnn_ext64_9.dll",
+                  "nvidia/cudnn/bin/cudnn_graph64_9.dll": "cudnn_graph64_9.dll",
+                  "nvidia/cudnn/bin/cudnn_heuristic64_9.dll": "cudnn_heuristic64_9.dll",
+                  "nvidia/cudnn/bin/cudnn_ops64_9.dll": "cudnn_ops64_9.dll",
+                  "nvidia_cudnn_cu12-9.29.0.40.dist-info/licenses/LICENSE": "LICENSE-cudnn.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/20/ee/29955203338515b940bd4f60ffdbc073428f25ef9bfbce44c9a066aedc5c/nvidia_cufft_cu12-11.4.1.4-py3-none-win_amd64.whl",
+                "sha256": "8e5bfaac795e93f80611f807d42844e8e27e340e0cde270dcb6c65386d795b80",
+                "size": 200067309,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/cufft/bin/cufft64_11.dll": "cufft64_11.dll",
+                  "nvidia_cufft_cu12-11.4.1.4.dist-info/licenses/License.txt": "LICENSE-cufft.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/dd/7e/2eecb277d8a98184d881fb98a738363fd4f14577a4d2d7f8264266e82623/nvidia_nvjitlink_cu12-12.9.86-py3-none-win_amd64.whl",
+                "sha256": "cc6fcec260ca843c10e34c936921a1c426b351753587fdd638e8cff7b16bb9db",
+                "size": 35584936,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/nvjitlink/bin/nvJitLink_120_0.dll": "nvJitLink_120_0.dll",
+                  "nvidia_nvjitlink_cu12-12.9.86.dist-info/licenses/License.txt": "LICENSE-nvjitlink.txt"
+                }
+              }
+            ],
+            "installed_bytes": 2695476154,
+            "licence_url": "https://docs.nvidia.com/cuda/eula/index.html"
+          }
         },
         "macos-aarch64": {
           "downloads": [
@@ -561,16 +661,127 @@
         "linux-x86_64": {
           "downloads": [
             {
-              "url": "https://www.nuget.org/api/v2/package/Microsoft.ML.OnnxRuntime/1.24.4",
-              "sha256": "4b978d5065b85e7004b6c6f60ca494bd978fbe6836cbf0a0b52d82b61ab99638",
-              "size": 125194303,
+              "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.gpu.linux/1.24.4/microsoft.ml.onnxruntime.gpu.linux.1.24.4.nupkg",
+              "sha256": "06540847b4f83cc5fd92562263122659452cf62783e9a1477b6000b2d947b542",
+              "size": 205529484,
               "unpack": "zip",
               "entries": {
                 "runtimes/linux-x64/native/libonnxruntime.so": "libonnxruntime.so",
+                "runtimes/linux-x64/native/libonnxruntime_providers_shared.so": "libonnxruntime_providers_shared.so",
                 "LICENSE": "LICENSE-onnxruntime.txt"
               }
+            },
+            {
+              "url": "https://files.pythonhosted.org/packages/98/57/656e7b4071d754674fc9f749bcd9dc0229efc685b084ca71932a34d7cad4/onnxruntime_ep_webgpu-0.6.0-py3-none-manylinux_2_28_x86_64.whl",
+              "sha256": "791d991f2779ae23cdd273d4689413e798080cfa4b736012ec53da8cd14a7c79",
+              "size": 7244584,
+              "unpack": "zip",
+              "entries": {
+                "onnxruntime_ep_webgpu/libonnxruntime_providers_webgpu.so": "libonnxruntime_providers_webgpu.so",
+                "onnxruntime_ep_webgpu-0.6.0.dist-info/licenses/LICENSE": "LICENSE-webgpu.txt",
+                "onnxruntime_ep_webgpu-0.6.0.dist-info/licenses/ThirdPartyNotices.txt": "ThirdPartyNotices-webgpu.txt"
+              }
             }
-          ]
+          ],
+          "installed_bytes": 43232562,
+          "cuda": {
+            "downloads": [
+              {
+                "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.gpu.linux/1.24.4/microsoft.ml.onnxruntime.gpu.linux.1.24.4.nupkg",
+                "sha256": "06540847b4f83cc5fd92562263122659452cf62783e9a1477b6000b2d947b542",
+                "size": 205529484,
+                "unpack": "zip",
+                "entries": {
+                  "runtimes/linux-x64/native/libonnxruntime_providers_cuda.so": "libonnxruntime_providers_cuda.so"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/cb/c0/0a517bfe63ccd3b92eb254d264e28fca3c7cab75d07daea315250fb1bf73/nvidia_cublas_cu12-12.9.2.10-py3-none-manylinux_2_27_x86_64.whl",
+                "sha256": "e4f53a8ca8c5d6e8c492d0d0a3d565ecb59a751b19cfdaa4f6da0ab2104c1702",
+                "size": 581240110,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/cublas/lib/libcublas.so.12": "libcublas.so.12",
+                  "nvidia/cublas/lib/libcublasLt.so.12": "libcublasLt.so.12",
+                  "nvidia_cublas_cu12-12.9.2.10.dist-info/licenses/License.txt": "LICENSE-cublas.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/b8/85/e4af82cc9202023862090bfca4ea827d533329e925c758f0cde964cb54b7/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+                "sha256": "210cf05005a447e29214e9ce50851e83fc5f4358df8b453155d5e1918094dcb4",
+                "size": 89568129,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/cuda_nvrtc/lib/libnvrtc-builtins.alt.so.12.9": "libnvrtc-builtins.alt.so.12.9",
+                  "nvidia/cuda_nvrtc/lib/libnvrtc-builtins.so.12.9": "libnvrtc-builtins.so.12.9",
+                  "nvidia/cuda_nvrtc/lib/libnvrtc.alt.so.12": "libnvrtc.alt.so.12",
+                  "nvidia/cuda_nvrtc/lib/libnvrtc.so.12": "libnvrtc.so.12",
+                  "nvidia_cuda_nvrtc_cu12-12.9.86.dist-info/licenses/License.txt": "LICENSE-cuda-nvrtc.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/bc/46/a92db19b8309581092a3add7e6fceb4c301a3fd233969856a8cbf042cd3c/nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+                "sha256": "25bba2dfb01d48a9b59ca474a1ac43c6ebf7011f1b0b8cc44f54eb6ac48a96c3",
+                "size": 3493179,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/cuda_runtime/lib/libcudart.so.12": "libcudart.so.12",
+                  "nvidia_cuda_runtime_cu12-12.9.79.dist-info/licenses/License.txt": "LICENSE-cuda-runtime.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/b0/d4/61e0dbc4673928440c8be78293ae2eb8c485889d29e71b09cc3041934c59/nvidia_cudnn_cu12-9.29.0.40-py3-none-manylinux_2_27_x86_64.whl",
+                "sha256": "d9b9184290e7f9997bcd7ccaef4e992f7f736e0717755bbd6002afac611e97aa",
+                "size": 722408951,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/cudnn/lib/libcudnn.so.9": "libcudnn.so.9",
+                  "nvidia/cudnn/lib/libcudnn_adv.so.9": "libcudnn_adv.so.9",
+                  "nvidia/cudnn/lib/libcudnn_cnn.so.9": "libcudnn_cnn.so.9",
+                  "nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9": "libcudnn_engines_precompiled.so.9",
+                  "nvidia/cudnn/lib/libcudnn_engines_runtime_compiled.so.9": "libcudnn_engines_runtime_compiled.so.9",
+                  "nvidia/cudnn/lib/libcudnn_engines_tensor_ir.so.9": "libcudnn_engines_tensor_ir.so.9",
+                  "nvidia/cudnn/lib/libcudnn_ext.so.9": "libcudnn_ext.so.9",
+                  "nvidia/cudnn/lib/libcudnn_graph.so.9": "libcudnn_graph.so.9",
+                  "nvidia/cudnn/lib/libcudnn_heuristic.so.9": "libcudnn_heuristic.so.9",
+                  "nvidia/cudnn/lib/libcudnn_ops.so.9": "libcudnn_ops.so.9",
+                  "nvidia_cudnn_cu12-9.29.0.40.dist-info/licenses/LICENSE": "LICENSE-cudnn.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/95/f4/61e6996dd20481ee834f57a8e9dca28b1869366a135e0d42e2aa8493bdd4/nvidia_cufft_cu12-11.4.1.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+                "sha256": "c67884f2a7d276b4b80eb56a79322a95df592ae5e765cf1243693365ccab4e28",
+                "size": 200877592,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/cufft/lib/libcufft.so.11": "libcufft.so.11",
+                  "nvidia_cufft_cu12-11.4.1.4.dist-info/licenses/License.txt": "LICENSE-cufft.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/31/44/193a0e171750ca9f8320626e8a1f2381e4077a65e69e2fb9708bd479e34a/nvidia_curand_cu12-10.3.10.19-py3-none-manylinux_2_27_x86_64.whl",
+                "sha256": "49b274db4780d421bd2ccd362e1415c13887c53c214f0d4b761752b8f9f6aa1e",
+                "size": 68295626,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/curand/lib/libcurand.so.10": "libcurand.so.10",
+                  "nvidia_curand_cu12-10.3.10.19.dist-info/License.txt": "LICENSE-curand.txt"
+                }
+              },
+              {
+                "url": "https://files.pythonhosted.org/packages/46/0c/c75bbfb967457a0b7670b8ad267bfc4fffdf341c074e0a80db06c24ccfd4/nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+                "sha256": "e3f1171dbdc83c5932a45f0f4c99180a70de9bd2718c1ab77d14104f6d7147f9",
+                "size": 39748338,
+                "unpack": "zip",
+                "entries": {
+                  "nvidia/nvjitlink/lib/libnvJitLink.so.12": "libnvJitLink.so.12",
+                  "nvidia_nvjitlink_cu12-12.9.86.dist-info/licenses/License.txt": "LICENSE-nvjitlink.txt"
+                }
+              }
+            ],
+            "installed_bytes": 3119565587,
+            "licence_url": "https://docs.nvidia.com/cuda/eula/index.html"
+          }
         }
       }
     },

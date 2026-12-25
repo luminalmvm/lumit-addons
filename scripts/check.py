@@ -273,8 +273,29 @@ def check_manifest(m, ids, p):
             downloads = block.get("downloads") if isinstance(block, dict) else None
             if p.want(where, isinstance(downloads, list) and downloads,
                       f"{key} has no downloads"):
+                names = []
                 for d in downloads:
-                    dests += check_download(d, where, p)
+                    names += check_download(d, where, p)
+                dests += names
+                if "installed_bytes" in block:
+                    p.want(where, count(block["installed_bytes"]), f"{key} has invalid installed_bytes")
+                if "cuda" in block:
+                    cuda = block["cuda"]
+                    if not p.want(where, m["kind"] == "runtime" and isinstance(cuda, dict)
+                                  and key in ("windows-x86_64", "linux-x86_64"),
+                                  f"{key} cannot offer CUDA"):
+                        continue
+                    p.want(where, "enabled" not in cuda, "CUDA must be opt-in")
+                    p.want(where, count(cuda.get("installed_bytes")) and cuda["installed_bytes"] > 0,
+                           "CUDA needs its installed size")
+                    p.want(where, str(cuda.get("licence_url", "")).startswith("https://"),
+                           "CUDA needs a licence link")
+                    optional = cuda.get("downloads")
+                    if p.want(where, isinstance(optional, list) and optional, "CUDA has no downloads"):
+                        for d in optional:
+                            names += check_download(d, where, p)
+                        p.want(where, len({n.lower() for n in names}) == len(names),
+                               "CUDA and runtime destinations must be distinct")
 
     if m["kind"] == "runtime":
         p.want(where, "model" not in m, "the runtime carries no model block")
@@ -320,7 +341,7 @@ def check_files(manifests, only, p):
             continue
         where = f"addons/{m.get('id', '?')}/addon.json"
         for block in m.get("platforms", {}).values():
-            for d in block.get("downloads", []):
+            for d in block.get("downloads", []) + block.get("cuda", {}).get("downloads", []):
                 print(f"  fetching {d['url']}")
                 try:
                     wrong = fetch(d["url"], d["size"], d["sha256"])
