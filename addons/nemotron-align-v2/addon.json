@@ -8,7 +8,7 @@
   "licence": "OpenMDW-1.1",
   "licence_url": "https://huggingface.co/17slever17/Nemotron-3.5-ForcedAligner-Ultra-V2",
   "homepage": "https://huggingface.co/17slever17/Nemotron-3.5-ForcedAligner-Ultra-V2",
-  "size": 2761278001,
+  "size": 2761280620,
   "requires": [
     "runtime"
   ],
@@ -147,6 +147,13 @@
           "size": 632302,
           "unpack": "file",
           "dest": "tokenizer.model"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/OpenMDW-1.1.txt",
+          "sha256": "2ab44b68365473c112f5092211a38f231cb23e50de68b75a13369adbd76a74df",
+          "size": 2619,
+          "unpack": "file",
+          "dest": "OpenMDW-1.1.txt"
         }
       ]
     }

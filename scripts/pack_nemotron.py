@@ -272,6 +272,8 @@ def prepare(root, dest):
     companion = Path(acoustic.__file__).parent
     for name in ("NeMo-LICENSE.txt", "THIRD_PARTY_NOTICES.md"):
         shutil.copyfile(companion / "licenses" / name, dest / name)
+    licence = Path(__file__).resolve().parents[1] / "licences/OpenMDW-1.1.txt"
+    shutil.copyfile(licence, dest / licence.name)
     shutil.copyfile(root / "README.md", dest / "model-card.md")
     source = (companion / "minimal_audio.py").read_text(encoding="utf-8")
     notice = source.split('"""', 1)[0].strip()

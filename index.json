@@ -181,7 +181,7 @@
       "licence": "Apache-2.0",
       "licence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
       "homepage": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
-      "size": 746993790,
+      "size": 747005449,
       "requires": [
         "runtime"
       ],
@@ -229,6 +229,20 @@
               "size": 1816684,
               "dest": "tokenizer.json",
               "unpack": "file"
+            },
+            {
+              "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+              "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+              "size": 11358,
+              "unpack": "file",
+              "dest": "LICENSE.txt"
+            },
+            {
+              "url": "https://github.com/luminalmvm/lumit-addons/releases/download/cohere-transcribe-2-nano-1.1/NOTICE.txt",
+              "sha256": "92f63686d387185591a8722fb163b0b01d3f4ecdd341575930f51f9379b6fd41",
+              "size": 301,
+              "unpack": "file",
+              "dest": "NOTICE.txt"
             }
           ]
         }
@@ -676,7 +690,7 @@
       "licence": "OpenMDW-1.1",
       "licence_url": "https://huggingface.co/17slever17/Nemotron-3.5-ForcedAligner-Ultra-V2",
       "homepage": "https://huggingface.co/17slever17/Nemotron-3.5-ForcedAligner-Ultra-V2",
-      "size": 2761278001,
+      "size": 2761280620,
       "requires": [
         "runtime"
       ],
@@ -815,6 +829,13 @@
               "size": 632302,
               "unpack": "file",
               "dest": "tokenizer.model"
+            },
+            {
+              "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/OpenMDW-1.1.txt",
+              "sha256": "2ab44b68365473c112f5092211a38f231cb23e50de68b75a13369adbd76a74df",
+              "size": 2619,
+              "unpack": "file",
+              "dest": "OpenMDW-1.1.txt"
             }
           ]
         }
@@ -834,7 +855,7 @@
       "licence": "OpenMDW-1.1 AND MIT AND Apache-2.0",
       "licence_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
       "homepage": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
-      "size": 457458731,
+      "size": 457461350,
       "requires": [
         "runtime"
       ],
@@ -882,6 +903,13 @@
               "size": 11357,
               "unpack": "file",
               "dest": "LICENSE-3D-Speaker.txt"
+            },
+            {
+              "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-diarization-1.0/OpenMDW-1.1.txt",
+              "sha256": "2ab44b68365473c112f5092211a38f231cb23e50de68b75a13369adbd76a74df",
+              "size": 2619,
+              "unpack": "file",
+              "dest": "OpenMDW-1.1.txt"
             }
           ]
         }

@@ -113,7 +113,9 @@ def main():
     for item in files:
         name = item["dest"]
         path = args.output / name
-        if "_int8." not in name:
+        if name == "NOTICE.txt":
+            shutil.copyfile(ROOT / "addons/cohere-transcribe-2-nano" / name, path)
+        elif "_int8." not in name:
             source(args.cache / name, item["url"], item["sha256"])
             shutil.copyfile(args.cache / name, path)
         verify(path, item["sha256"])

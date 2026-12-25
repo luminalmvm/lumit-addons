@@ -14,4 +14,4 @@ In a staging directory called SR, place the [upstream](https://github.com/dmlguq
 
     python scripts/pack_diarization.py CHECKPOINT features.bin SR OUTPUT
 
-Verify the sizes and SHA-256 hashes of the four output files against addon.json before staging the nemotron-diarization-1.0 release. Keep model binaries outside the catalogue. Regenerate index.json after changing a manifest.
+Verify the sizes and SHA-256 hashes of the five output files against addon.json before staging the nemotron-diarization-1.0 release. Keep model binaries outside the catalogue. Regenerate index.json after changing a manifest.

@@ -8,7 +8,7 @@
   "licence": "OpenMDW-1.1 AND MIT AND Apache-2.0",
   "licence_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
   "homepage": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
-  "size": 457458731,
+  "size": 457461350,
   "requires": [
     "runtime"
   ],
@@ -56,6 +56,13 @@
           "size": 11357,
           "unpack": "file",
           "dest": "LICENSE-3D-Speaker.txt"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-diarization-1.0/OpenMDW-1.1.txt",
+          "sha256": "2ab44b68365473c112f5092211a38f231cb23e50de68b75a13369adbd76a74df",
+          "size": 2619,
+          "unpack": "file",
+          "dest": "OpenMDW-1.1.txt"
         }
       ]
     }

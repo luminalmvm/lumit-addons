@@ -8,7 +8,7 @@
   "licence": "Apache-2.0",
   "licence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
   "homepage": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
-  "size": 746993790,
+  "size": 747005449,
   "requires": [
     "runtime"
   ],
@@ -56,6 +56,20 @@
           "size": 1816684,
           "dest": "tokenizer.json",
           "unpack": "file"
+        },
+        {
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size": 11358,
+          "unpack": "file",
+          "dest": "LICENSE.txt"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/cohere-transcribe-2-nano-1.1/NOTICE.txt",
+          "sha256": "92f63686d387185591a8722fb163b0b01d3f4ecdd341575930f51f9379b6fd41",
+          "size": 301,
+          "unpack": "file",
+          "dest": "NOTICE.txt"
         }
       ]
     }

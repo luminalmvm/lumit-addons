@@ -26,8 +26,8 @@ It writes symmetric eight-bit weights in blocks of 32 and verifies every file
 against the manifest. The output folder also works with **Install from file**.
 
 Before publishing the catalogue entry, attach the four generated
-`*_int8.onnx` and `*_int8.onnx_data` files to the
-`cohere-transcribe-2-nano-1.1` release. Credit Cohere and ONNX Community,
-identify the INT8 conversion and include their applicable licence and notices.
+`*_int8.onnx` and `*_int8.onnx_data` files and `NOTICE.txt` to the
+`cohere-transcribe-2-nano-1.1` release. The notice credits Cohere and ONNX
+Community and names the INT8 conversion.
 Verify the published assets with
 `python scripts/check.py --fetch --only cohere-transcribe-2-nano`.

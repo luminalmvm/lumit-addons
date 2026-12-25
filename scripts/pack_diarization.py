@@ -73,6 +73,8 @@ def main():
         )
         onnx.checker.check_model(name)
         shutil.copyfile(args.features, args.output / "features.bin")
+        licence = Path(__file__).resolve().parents[1] / "licences/OpenMDW-1.1.txt"
+        shutil.copyfile(licence, args.output / licence.name)
         with tempfile.TemporaryDirectory() as tmp:
             separator(args.separator, Path(tmp), args.output)
 
