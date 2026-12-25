@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "cohere-transcribe-2-nano",
+  "kind": "model",
+  "name": "Cohere Transcribe 2.0 Nano",
+  "version": "1.2",
+  "summary": "Multilingual transcription with word timing, smaller INT8 model",
+  "licence": "Apache-2.0",
+  "licence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+  "homepage": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+  "size": 746993790,
+  "requires": [
+    "runtime"
+  ],
+  "platforms": {
+    "any": {
+      "downloads": [
+        {
+          "url": "https://huggingface.co/onnx-community/cohere-transcribe-2.0-nano-ONNX/resolve/772ddbc4c50b683b944afd58dc48e1bbc9040797/alignment_tokenizer/tokenizer.json",
+          "sha256": "408e25243b93fe1e1bf62eb77bc2dece0e969f2a9175d95b0b0ba98aaea40801",
+          "size": 1640211,
+          "dest": "alignment_tokenizer.json",
+          "unpack": "file"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/cohere-transcribe-2-nano-1.1/decoder_model_merged_int8.onnx",
+          "sha256": "4857f03d999aedb28ac7fb714b1a6433b4edb146ce956fc32605ca7760d4c2af",
+          "size": 225123,
+          "dest": "decoder_model_merged_int8.onnx",
+          "unpack": "file"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/cohere-transcribe-2-nano-1.1/decoder_model_merged_int8.onnx_data",
+          "sha256": "cfea6ebdabb6f7d366b5a4b038a8483f149fcfd057731bc1d936925824666d95",
+          "size": 161542144,
+          "dest": "decoder_model_merged_int8.onnx_data",
+          "unpack": "file"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/cohere-transcribe-2-nano-1.1/encoder_model_int8.onnx",
+          "sha256": "7a1b8e4b76726bb0bc8943463f742a9d634e3812bace9ef695ef84c7c1493678",
+          "size": 951132,
+          "dest": "encoder_model_int8.onnx",
+          "unpack": "file"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/cohere-transcribe-2-nano-1.1/encoder_model_int8.onnx_data",
+          "sha256": "ea93473bac16c34048731456a822510836ae02e1e5cc68b0b2a27d6df34d1870",
+          "size": 580818496,
+          "dest": "encoder_model_int8.onnx_data",
+          "unpack": "file"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/cohere-transcribe-2.0-nano-ONNX/resolve/772ddbc4c50b683b944afd58dc48e1bbc9040797/tokenizer.json",
+          "sha256": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5",
+          "size": 1816684,
+          "dest": "tokenizer.json",
+          "unpack": "file"
+        }
+      ]
+    }
+  },
+  "model": {
+    "task": "speech",
+    "arch": "cohere",
+    "nano": true,
+    "weights": "int8"
+  }
+}

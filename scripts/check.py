@@ -31,6 +31,9 @@ ARCH_TASK = {
     "rvm": "matte",
     "birefnet": "matte",
     "sam2": "segmentation",
+    "cohere": "speech",
+    "giga-am": "speech",
+    "parakeet": "speech",
     "whisper": "speech",
     "deep-filter": "voice",
 }
@@ -134,6 +137,9 @@ MODEL_KEYS = {
         "mask_input": text, "has_mask_input": text, "masks": text,
         "iou": text, "size": count, "mean": triple, "std": triple,
     },
+    "cohere": {"nano": flag, "weights": lambda v: v in ("q4", "int8")},
+    "giga-am": {},
+    "parakeet": {},
     "whisper": {
         "encoder": text, "decoder": text, "tokenizer": text, "generation": text,
         "config": text, "translates": flag, "vad": text, "voices": text,
@@ -221,6 +227,21 @@ def check_model(model, where, dests, p):
                                     "generation", "config", "vad", "voices",
                                     "enc", "erb_dec", "df_dec")
              if text(model.get(key))]
+    if arch == "cohere":
+        nano = model.get("nano")
+        weights = model.get("weights", "q4")
+        p.want(where, flag(nano), "cohere requires a nano flag")
+        p.want(where, weights != "int8" or nano is True, "INT8 requires Cohere Nano")
+        files.extend(["tokenizer.json", "alignment_tokenizer.json"])
+        for graph in ("encoder_model", "decoder_model_merged"):
+            files.extend([f"{graph}_{weights}.onnx", f"{graph}_{weights}.onnx_data"])
+        if not nano:
+            files.append("encoder_model_q4.onnx_data_1")
+    elif arch == "giga-am":
+        files.extend(["v4_ctc.fp16.onnx", "v4_ctc_vocab.txt", "v4_ctc_e2e_vocab.txt", "vad.onnx"])
+    elif arch == "parakeet":
+        files.extend(["encoder-model.int8.onnx", "decoder_joint-model.int8.onnx",
+                      "nemo128.onnx", "vocab.txt", "silero_vad.onnx"])
     if not p.want(where, files, "the model names no file"):
         return
     for name in files:

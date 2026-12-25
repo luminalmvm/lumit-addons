@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "cohere-transcribe-2",
+  "kind": "model",
+  "name": "Cohere Transcribe 2.0",
+  "version": "1.1",
+  "summary": "Multilingual transcription with word timing, full Q4 model",
+  "licence": "Apache-2.0",
+  "licence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+  "homepage": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+  "size": 2289013574,
+  "requires": [
+    "runtime"
+  ],
+  "platforms": {
+    "any": {
+      "downloads": [
+        {
+          "url": "https://huggingface.co/onnx-community/cohere-transcribe-2.0-ONNX/resolve/03597dd031704c6ca168d70cfe7026176dd952b5/alignment_tokenizer/tokenizer.json",
+          "sha256": "408e25243b93fe1e1bf62eb77bc2dece0e969f2a9175d95b0b0ba98aaea40801",
+          "size": 1640211,
+          "dest": "alignment_tokenizer.json",
+          "unpack": "file"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/cohere-transcribe-2.0-ONNX/resolve/03597dd031704c6ca168d70cfe7026176dd952b5/onnx/decoder_model_merged_q4.onnx",
+          "sha256": "3feaf38843453f8d214ebfa74fe71fae1f2e34bdbc1a42a4568f53ff6599fb7d",
+          "size": 455346,
+          "dest": "decoder_model_merged_q4.onnx",
+          "unpack": "file"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/cohere-transcribe-2.0-ONNX/resolve/03597dd031704c6ca168d70cfe7026176dd952b5/onnx/decoder_model_merged_q4.onnx_data",
+          "sha256": "02df5f34e56c9df9731cb07df306f28893d20eeb0f6a605296be9084b0792e3c",
+          "size": 161583104,
+          "dest": "decoder_model_merged_q4.onnx_data",
+          "unpack": "file"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/cohere-transcribe-2.0-ONNX/resolve/03597dd031704c6ca168d70cfe7026176dd952b5/onnx/encoder_model_q4.onnx",
+          "sha256": "34dbbc4dff74a1cf1e419f65494bad993953e125fa385cf9f32cf12a008773bf",
+          "size": 2067265,
+          "dest": "encoder_model_q4.onnx",
+          "unpack": "file"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/cohere-transcribe-2.0-ONNX/resolve/03597dd031704c6ca168d70cfe7026176dd952b5/onnx/encoder_model_q4.onnx_data",
+          "sha256": "6e94aa110c11a693595ddbd338454807fb67af1b7c7d4f3113008b278bd3422f",
+          "size": 1073694164,
+          "dest": "encoder_model_q4.onnx_data",
+          "unpack": "file"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/cohere-transcribe-2.0-ONNX/resolve/03597dd031704c6ca168d70cfe7026176dd952b5/onnx/encoder_model_q4.onnx_data_1",
+          "sha256": "8b083a54bbb5f4acdb043a2465b09b1c3a9fa11807f6bf5d629ba82eeb06f5e7",
+          "size": 1047756800,
+          "dest": "encoder_model_q4.onnx_data_1",
+          "unpack": "file"
+        },
+        {
+          "url": "https://huggingface.co/onnx-community/cohere-transcribe-2.0-ONNX/resolve/03597dd031704c6ca168d70cfe7026176dd952b5/tokenizer.json",
+          "sha256": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5",
+          "size": 1816684,
+          "dest": "tokenizer.json",
+          "unpack": "file"
+        }
+      ]
+    }
+  },
+  "model": {
+    "task": "speech",
+    "arch": "cohere",
+    "nano": false,
+    "weights": "q4"
+  }
+}
