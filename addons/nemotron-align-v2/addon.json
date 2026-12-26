@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "id": "nemotron-align-v2",
+  "kind": "model",
+  "name": "Nemotron Word Alignment",
+  "version": "1.0",
+  "summary": "Precise word timing for transcription and corrected text",
+  "licence": "OpenMDW-1.1",
+  "licence_url": "https://huggingface.co/17slever17/Nemotron-3.5-ForcedAligner-Ultra-V2",
+  "homepage": "https://huggingface.co/17slever17/Nemotron-3.5-ForcedAligner-Ultra-V2",
+  "size": 2761280620,
+  "requires": [
+    "runtime"
+  ],
+  "platforms": {
+    "any": {
+      "downloads": [
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/audio-notice.txt",
+          "sha256": "6e9d1918fac32299c33b1bbab04557b8a48f8795607483801a8e5794f79f0518",
+          "size": 2017,
+          "unpack": "file",
+          "dest": "audio-notice.txt"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/ctc.onnx",
+          "sha256": "7703bdf36dfac5740705af1f847e1d1c736da95fcbf79620d473e70719a5b967",
+          "size": 202770410,
+          "unpack": "file",
+          "dest": "ctc.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/dense.onnx",
+          "sha256": "f829224b5b3778728a5a801deed1c5dfb7d3d1946e2b6ff14757dc12174b4a8e",
+          "size": 3155724,
+          "unpack": "file",
+          "dest": "dense.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/enc0.onnx",
+          "sha256": "5f219effe5ebe873f330bac1c1c61eb28847f7593920dd2548af1ff7fbc12e5e",
+          "size": 401438335,
+          "unpack": "file",
+          "dest": "enc0.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/enc10.onnx",
+          "sha256": "08b44a49398eb9382bfa18f1f07eb2427696dbaa83a42ec97bb53cbc6afc4e44",
+          "size": 396184410,
+          "unpack": "file",
+          "dest": "enc10.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/enc15.onnx",
+          "sha256": "97987f2017a5b4b5710580aab59a8ac2fc3c75441ef0247e50075ef0f81b0d01",
+          "size": 396184410,
+          "unpack": "file",
+          "dest": "enc15.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/enc20.onnx",
+          "sha256": "407d0dd6cab83e213e3aef69b78870325e903ef72ba519fb8433f00d6e5def4c",
+          "size": 396184410,
+          "unpack": "file",
+          "dest": "enc20.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/enc25.onnx",
+          "sha256": "8b733b44433cde57fe90a297a90cab013848c2edf1d1ea6307f37a5003722098",
+          "size": 396184410,
+          "unpack": "file",
+          "dest": "enc25.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/enc30.onnx",
+          "sha256": "8df0aa4de83578b4a884dabdad8f70a40fb109f34ccb64acf571b41a7b6ab649",
+          "size": 160020464,
+          "unpack": "file",
+          "dest": "enc30.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/enc5.onnx",
+          "sha256": "62f0ee7515826bf47d7d3e40ee516cc90936742c4acf0a0510f065abbca306cd",
+          "size": 396184410,
+          "unpack": "file",
+          "dest": "enc5.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/end.onnx",
+          "sha256": "9de1c0e62e17cc4006495c10c57ea3836083cbe474b9ecc5121408db55531e7a",
+          "size": 1681529,
+          "unpack": "file",
+          "dest": "end.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/endfusion.onnx",
+          "sha256": "07f5d27fc6ee3df79ac632f238bf8352040537d6c3b8d12d19a6428fb7a25fb1",
+          "size": 12867,
+          "unpack": "file",
+          "dest": "endfusion.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/features.bin",
+          "sha256": "962233ca2063c6d097f6a9f6d6f82a51a56843e622744223638a6c6fc054ac8b",
+          "size": 218392,
+          "unpack": "file",
+          "dest": "features.bin"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/model-card.md",
+          "sha256": "c35c2bdf298d6bfad84f6d7bfcf48b5e7207f1c47d46a8af701df850b3692f25",
+          "size": 51043,
+          "unpack": "file",
+          "dest": "model-card.md"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/NeMo-LICENSE.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "size": 11357,
+          "unpack": "file",
+          "dest": "NeMo-LICENSE.txt"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/start.onnx",
+          "sha256": "b0a1bc460071598e95400bf938920ed873ef0de7a1497b6fa08b38200fb8fee9",
+          "size": 10347944,
+          "unpack": "file",
+          "dest": "start.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/startfusion.onnx",
+          "sha256": "1e6a21d23737e4e7e053f555ef7672891aa932ebaf89e8e8e3ea9d31cde0dcc5",
+          "size": 12712,
+          "unpack": "file",
+          "dest": "startfusion.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/THIRD_PARTY_NOTICES.md",
+          "sha256": "03c4dbc3e5ef1e58a68b6e21da962745cde4a38c2e14c26728c91119826a343a",
+          "size": 855,
+          "unpack": "file",
+          "dest": "THIRD_PARTY_NOTICES.md"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/tokenizer.model",
+          "sha256": "83f81686b4839ef7003ea98edb642ab2ca01b7213f1e961ee010a47c5799b5fa",
+          "size": 632302,
+          "unpack": "file",
+          "dest": "tokenizer.model"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/nemotron-align-v2-1.0/OpenMDW-1.1.txt",
+          "sha256": "2ab44b68365473c112f5092211a38f231cb23e50de68b75a13369adbd76a74df",
+          "size": 2619,
+          "unpack": "file",
+          "dest": "OpenMDW-1.1.txt"
+        }
+      ]
+    }
+  },
+  "model": {
+    "task": "alignment",
+    "arch": "nemotron"
+  }
+}
