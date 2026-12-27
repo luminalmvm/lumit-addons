@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "gigaam-v4",
+  "kind": "model",
+  "name": "GigaAM v4",
+  "version": "1.2",
+  "summary": "Russian speech with word timing, including mixed Russian and English",
+  "licence": "Apache-2.0 AND MIT",
+  "licence_url": "https://huggingface.co/ai-sage/GigaAM-v4",
+  "homepage": "https://huggingface.co/ai-sage/GigaAM-v4",
+  "size": 482306095,
+  "requires": [
+    "runtime"
+  ],
+  "platforms": {
+    "any": {
+      "downloads": [
+        {
+          "url": "https://huggingface.co/istupakov/gigaam-v4-onnx/resolve/ca06ac6f19de8e321a12e6a7804fc0975a04d293/v4_ctc.fp16.onnx",
+          "sha256": "e30b3b1a9585dbaf50fb8ecded5f63c24ff277e64d434ff585833a65e944c39c",
+          "size": 474252164,
+          "dest": "v4_ctc.fp16.onnx",
+          "unpack": "file"
+        },
+        {
+          "url": "https://huggingface.co/istupakov/gigaam-v4-onnx/resolve/ca06ac6f19de8e321a12e6a7804fc0975a04d293/v4_ctc_e2e_vocab.txt",
+          "sha256": "c6a37fab667d53c37e66835c90083808daa116c3993c5e93ce518b5a3896de6e",
+          "size": 843,
+          "dest": "v4_ctc_e2e_vocab.txt",
+          "unpack": "file"
+        },
+        {
+          "url": "https://huggingface.co/istupakov/gigaam-v4-onnx/resolve/ca06ac6f19de8e321a12e6a7804fc0975a04d293/v4_ctc_vocab.txt",
+          "sha256": "97cb664d8616a79bd32cec70a928613eda6792cf135f212c81cfc954ea32d1c1",
+          "size": 333,
+          "dest": "v4_ctc_vocab.txt",
+          "unpack": "file"
+        },
+        {
+          "url": "https://huggingface.co/istupakov/gigaam-vad-onnx/resolve/17f30d12288ec3d3ab8daa698b8d79d6b5eabfbb/vad.onnx",
+          "sha256": "d1f2e2626681d7556b4668ef28e8c5b849c845c0be8e792fdf51d2f78d397e0e",
+          "size": 8052755,
+          "dest": "vad.onnx",
+          "unpack": "file"
+        }
+      ]
+    }
+  },
+  "model": {
+    "task": "speech",
+    "arch": "giga-am"
+  }
+}

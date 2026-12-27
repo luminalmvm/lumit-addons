@@ -3,16 +3,14 @@
 The catalogue of official addons for [Lumit](https://lumitlab.com).
 
 An addon is a large optional download Lumit never ships and never fetches on its own.
-One of them is the model runtime, the rest are model packs, and a pack is one model with
-its licence and a manifest saying what it does. Lumit works fully without every one of
-them.
+The model runtime is shared. Each model pack has a licence and a manifest describing
+its files and task. Lumit works without any addons.
 
-Every model here is an analysis model and it runs on your own machine, on your own
-graphics card. There is no account, no server and nothing metered. A model here produces
+Every model here analyses media on your own machine using the CPU or GPU.
+There is no account, no server and nothing metered. A model here produces
 a depth map, a matte, an in-between frame, the shape of the thing you clicked on, the
-words someone said with when they said them, or a voice with the noise around it turned
-down, and that is the whole list. Nothing generative will ever be listed: no text to
-image, no image to video, no prompt-written shaders, no bring-your-own-key provider.
+words spoken, their timing and speaker, or voices separated from noise or other speakers.
+The catalogue excludes generative models and services that need an API key.
 
 ## How the app reads this
 
@@ -43,10 +41,26 @@ manifest and makes sure the index matches the folders, and it runs on every push
 pull request. Pass `--fetch` to download each file and check its size and hash as well,
 which takes a while, and `--only <id>` to narrow that to one addon.
 
-What gets in is an analysis model doing one of the six tasks, under a licence anyone
+What gets in is an analysis model doing a supported task, under a licence anyone
 can read. Anything generative is refused. A pack under a non-commercial licence sets
 `"non_commercial": true` and `"format": 2`. Lumit asks before installing it, and builds
 too old to ask leave it out of the list.
+
+## Staging a model release
+
+Keep weights outside Git. Follow the pack README and put only the files hosted
+by this repository in a folder named after the tag in the download URLs.
+A manifest update can reuse an existing release when the files are unchanged.
+
+```
+python scripts/check.py --release ../assets/nemotron-diarization-1.0
+```
+
+Pass several folders to check a batch. The check compares names, sizes and
+SHA-256 hashes with all manifests using each tag. Review the upstream licences
+and notices before publishing. Once the files are public, run
+`python scripts/check.py --fetch --only <id>` to verify the whole pack,
+including shared downloads, before merging the catalogue change.
 
 ## Licence
 

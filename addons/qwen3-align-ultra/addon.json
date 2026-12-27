@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "qwen3-align-ultra",
+  "kind": "model",
+  "name": "Qwen3 ForcedAligner Ultra",
+  "version": "1.0",
+  "summary": "Word timing with local acoustic refinement, including Cantonese",
+  "licence": "Apache-2.0",
+  "licence_url": "https://huggingface.co/17slever17/Qwen3-ForcedAligner-Ultra",
+  "homepage": "https://huggingface.co/17slever17/Qwen3-ForcedAligner-Ultra",
+  "size": 1855697857,
+  "requires": [
+    "runtime"
+  ],
+  "platforms": {
+    "any": {
+      "downloads": [
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/qwen3-align-ultra-1.0/boundary.onnx",
+          "sha256": "145cf48330d5cc3117940a534d80fa0fc1e5b12677a534b6aa61b9b882b88eb1",
+          "size": 2617340,
+          "unpack": "file",
+          "dest": "boundary.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/qwen3-align-ultra-1.0/decoder.onnx",
+          "sha256": "bea6ff1f7d131d56a83b9a20efe410b597b68facf9c0e55e155d990825de40a5",
+          "size": 1202806357,
+          "unpack": "file",
+          "dest": "decoder.onnx"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/qwen3-align-ultra-1.0/encoder.onnx",
+          "sha256": "ba325901900d295cd80d77807b2046b93554b12d7d2bc86c72ba025e4a14d9a2",
+          "size": 641906923,
+          "unpack": "file",
+          "dest": "encoder.onnx"
+        },
+        {
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size": 11358,
+          "unpack": "file",
+          "dest": "LICENSE.txt"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/qwen3-align-ultra-1.0/NOTICE.txt",
+          "sha256": "6dee78c2342ab365d25ca59b3e6ce9df8061b360d840d5d53f37123881357dd4",
+          "size": 179,
+          "unpack": "file",
+          "dest": "NOTICE.txt"
+        },
+        {
+          "url": "https://github.com/luminalmvm/lumit-addons/releases/download/qwen3-align-ultra-1.0/pieces.json",
+          "sha256": "92f0d0b5f8fd6286cb60568546b18dabac5d3b279b0b7bb1ea50c36cfe79a0ce",
+          "size": 8355700,
+          "unpack": "file",
+          "dest": "pieces.json"
+        }
+      ]
+    }
+  },
+  "model": {
+    "task": "alignment",
+    "arch": "qwen-align"
+  }
+}

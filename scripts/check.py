@@ -10,14 +10,13 @@ import hashlib
 import json
 import re
 import sys
-import tempfile
 import urllib.request
 from pathlib import Path
 
 import build_index
 
 KINDS = {"runtime", "model"}
-TASKS = {"synthesis", "depth", "matte", "segmentation", "speech", "voice"}
+TASKS = {"synthesis", "depth", "matte", "segmentation", "speech", "voice", "alignment", "diarization"}
 PLATFORMS = {"windows-x86_64", "macos-aarch64", "macos-x86_64", "linux-x86_64", "any"}
 UNPACKS = {"file", "zip", "tar.gz"}
 
@@ -31,6 +30,15 @@ ARCH_TASK = {
     "rvm": "matte",
     "birefnet": "matte",
     "sam2": "segmentation",
+    "cohere": "speech",
+    "giga-am": "speech",
+    "parakeet": "speech",
+    "nemotron": "alignment",
+    "diarization": "diarization",
+    "qwen-large": "speech",
+    "qwen-small": "speech",
+    "qwen-align": "alignment",
+    "omni-align": "alignment",
     "whisper": "speech",
     "deep-filter": "voice",
 }
@@ -134,6 +142,15 @@ MODEL_KEYS = {
         "mask_input": text, "has_mask_input": text, "masks": text,
         "iou": text, "size": count, "mean": triple, "std": triple,
     },
+    "cohere": {"nano": flag, "weights": lambda v: v in ("q4", "int8")},
+    "giga-am": {},
+    "parakeet": {},
+    "nemotron": {},
+    "diarization": {},
+    "qwen-large": {},
+    "qwen-small": {},
+    "qwen-align": {},
+    "omni-align": {},
     "whisper": {
         "encoder": text, "decoder": text, "tokenizer": text, "generation": text,
         "config": text, "translates": flag, "vad": text, "voices": text,
@@ -196,7 +213,7 @@ def check_model(model, where, dests, p):
     if not p.want(where, isinstance(model, dict), "model is not an object"):
         return
     task = model.get("task")
-    p.want(where, task in TASKS, f"task is {task!r}, not one of the six")
+    p.want(where, task in TASKS, f"unknown model task {task!r}")
     arch = model.get("arch")
     if not p.want(where, arch in ARCHS,
                   f"arch is {arch!r}, which the engine has no code for"):
@@ -221,6 +238,34 @@ def check_model(model, where, dests, p):
                                     "generation", "config", "vad", "voices",
                                     "enc", "erb_dec", "df_dec")
              if text(model.get(key))]
+    if arch == "cohere":
+        nano = model.get("nano")
+        weights = model.get("weights", "q4")
+        p.want(where, flag(nano), "cohere requires a nano flag")
+        p.want(where, weights != "int8" or nano is True, "INT8 requires Cohere Nano")
+        files.extend(["tokenizer.json", "alignment_tokenizer.json"])
+        for graph in ("encoder_model", "decoder_model_merged"):
+            files.extend([f"{graph}_{weights}.onnx", f"{graph}_{weights}.onnx_data"])
+        if not nano:
+            files.append("encoder_model_q4.onnx_data_1")
+    elif arch == "giga-am":
+        files.extend(["v4_ctc.fp16.onnx", "v4_ctc_vocab.txt", "v4_ctc_e2e_vocab.txt", "vad.onnx"])
+    elif arch in ("qwen-large", "qwen-small", "qwen-align"):
+        files.extend(["pieces.json", "encoder.onnx", "decoder.onnx"])
+        files.append("boundary.onnx" if arch == "qwen-align" else "silero_vad.onnx")
+    elif arch == "omni-align":
+        files.extend(["alignment.onnx", "vocab.json"])
+    elif arch == "nemotron":
+        files.extend(["tokenizer.model", "features.bin"])
+        files.extend(f"enc{i}.onnx" for i in range(0, 31, 5))
+        files.extend(f"{head}.onnx" for head in
+                     ("ctc", "start", "end", "dense", "startfusion", "endfusion"))
+    elif arch == "diarization":
+        files.extend(["diarization.onnx", "features.bin", "eres2net.onnx",
+                      "sr-corrnet.onnx", "sr-licence.txt"])
+    elif arch == "parakeet":
+        files.extend(["encoder-model.int8.onnx", "decoder_joint-model.int8.onnx",
+                      "nemo128.onnx", "vocab.txt", "silero_vad.onnx"])
     if not p.want(where, files, "the model names no file"):
         return
     for name in files:
@@ -273,8 +318,29 @@ def check_manifest(m, ids, p):
             downloads = block.get("downloads") if isinstance(block, dict) else None
             if p.want(where, isinstance(downloads, list) and downloads,
                       f"{key} has no downloads"):
+                names = []
                 for d in downloads:
-                    dests += check_download(d, where, p)
+                    names += check_download(d, where, p)
+                dests += names
+                if "installed_bytes" in block:
+                    p.want(where, count(block["installed_bytes"]), f"{key} has invalid installed_bytes")
+                if "cuda" in block:
+                    cuda = block["cuda"]
+                    if not p.want(where, m["kind"] == "runtime" and isinstance(cuda, dict)
+                                  and key in ("windows-x86_64", "linux-x86_64"),
+                                  f"{key} cannot offer CUDA"):
+                        continue
+                    p.want(where, "enabled" not in cuda, "CUDA must be opt-in")
+                    p.want(where, count(cuda.get("installed_bytes")) and cuda["installed_bytes"] > 0,
+                           "CUDA needs its installed size")
+                    p.want(where, str(cuda.get("licence_url", "")).startswith("https://"),
+                           "CUDA needs a licence link")
+                    optional = cuda.get("downloads")
+                    if p.want(where, isinstance(optional, list) and optional, "CUDA has no downloads"):
+                        for d in optional:
+                            names += check_download(d, where, p)
+                        p.want(where, len({n.lower() for n in names}) == len(names),
+                               "CUDA and runtime destinations must be distinct")
 
     if m["kind"] == "runtime":
         p.want(where, "model" not in m, "the runtime carries no model block")
@@ -294,24 +360,51 @@ def check_index(p):
         p.say("index.json", "does not match the folders, run scripts/build_index.py")
 
 
-def fetch(url, size, sha256):
-    """Pull the file down and hand back what is wrong with it, if anything."""
+def check_stream(stream, size, sha256):
     digest = hashlib.sha256()
     got = 0
-    request = urllib.request.Request(url, headers={"User-Agent": "lumit-addons-check"})
-    with urllib.request.urlopen(request) as response, tempfile.TemporaryFile() as tmp:
-        while True:
-            chunk = response.read(CHUNK)
-            if not chunk:
-                break
-            tmp.write(chunk)
-            digest.update(chunk)
-            got += len(chunk)
+    while chunk := stream.read(CHUNK):
+        digest.update(chunk)
+        got += len(chunk)
     if got != size:
         return f"is {got} bytes, the manifest says {size}"
     if digest.hexdigest() != sha256:
         return f"hashes to {digest.hexdigest()}, the manifest says {sha256}"
     return None
+
+
+def check_release(folder, manifests, p):
+    prefix = f"https://github.com/luminalmvm/lumit-addons/releases/download/{folder.name}/"
+    files = {}
+    for m in manifests:
+        for block in m["platforms"].values():
+            for d in downloads(block):
+                if d["url"].startswith(prefix):
+                    name = d["url"][len(prefix):]
+                    pin = d["size"], d["sha256"]
+                    p.want(folder, files.setdefault(name, pin) == pin, f"conflicting pins for {name}")
+    if not p.want(folder, files, "no manifest uses this release tag"):
+        return
+    try:
+        for path in folder.iterdir():
+            pin = files.pop(path.name, None)
+            if not p.want(path, pin, "unexpected file in release"):
+                continue
+            if not p.want(path, path.is_file() and not path.is_symlink(), "expected a regular file"):
+                continue
+            with path.open("rb") as stream:
+                wrong = check_stream(stream, *pin)
+            if wrong:
+                p.say(path, wrong)
+    except OSError as e:
+        p.say(folder, str(e))
+        return
+    for name in sorted(files):
+        p.say(folder, f"missing {name}")
+
+
+def downloads(block):
+    return block["downloads"] + block.get("cuda", {}).get("downloads", [])
 
 
 def check_files(manifests, only, p):
@@ -320,10 +413,12 @@ def check_files(manifests, only, p):
             continue
         where = f"addons/{m.get('id', '?')}/addon.json"
         for block in m.get("platforms", {}).values():
-            for d in block.get("downloads", []):
+            for d in downloads(block):
                 print(f"  fetching {d['url']}")
                 try:
-                    wrong = fetch(d["url"], d["size"], d["sha256"])
+                    request = urllib.request.Request(d["url"], headers={"User-Agent": "lumit-addons-check"})
+                    with urllib.request.urlopen(request) as response:
+                        wrong = check_stream(response, d["size"], d["sha256"])
                 except OSError as e:
                     wrong = f"would not download ({e})"
                 if wrong:
@@ -336,6 +431,8 @@ def main():
                         help="download every file and check its size and hash")
     parser.add_argument("--only", default="",
                         help="comma separated addon ids to fetch, when --fetch is on")
+    parser.add_argument("--release", type=Path, nargs="+", metavar="FOLDER",
+                        help="verify local release folders named after their tags")
     args = parser.parse_args()
 
     p = Problems()
@@ -366,7 +463,11 @@ def main():
     if len(manifests) == len(folders):
         check_index(p)
 
-    if args.fetch:
+    if not p.lines:
+        for folder in args.release or []:
+            check_release(folder, manifests, p)
+
+    if args.fetch and not p.lines:
         only = {x for x in args.only.split(",") if x}
         unknown = sorted(only - ids)
         if unknown:

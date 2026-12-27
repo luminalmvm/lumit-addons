@@ -1,0 +1,8 @@
+Cohere Transcribe 2.0 Nano
+https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
+Apache License 2.0
+
+Exported to ONNX by ONNX Community.
+https://huggingface.co/onnx-community/cohere-transcribe-2.0-nano-ONNX
+
+Modified for Lumit. The weights of both graphs are converted to INT8 in blocks of 32.
