@@ -1964,5 +1964,71 @@
         "voices_output": "embedding"
       }
     }
+  ],
+  "programs": [
+    {
+      "format": 2,
+      "id": "blend-import",
+      "kind": "program",
+      "name": "Blender import",
+      "version": "5.2.6",
+      "summary": "Opens .blend files, and the cameras and lights in them",
+      "notes": "Lumit is not connected with the Blender Foundation.",
+      "licence": "GPL-3.0-or-later",
+      "licence_url": "https://github.com/luminalmvm/lumit-addons/blob/main/addons/blend-import/README.md#licence",
+      "homepage": "https://www.blender.org",
+      "size": 405737032,
+      "requires": [],
+      "platforms": {
+        "windows-x86_64": {
+          "runs": "blender-5.2.6-windows-x64/blender.exe",
+          "installed_bytes": 945143854,
+          "downloads": [
+            {
+              "url": "https://download.blender.org/release/Blender5.2/blender-5.2.6-windows-x64.zip",
+              "sha256": "005457c5228eb777adadc3587a8d8eef864cac730b92001f6cffd1918c1f033e",
+              "size": 405737032,
+              "unpack": "folder"
+            }
+          ]
+        },
+        "macos-aarch64": {
+          "runs": "Blender.app/Contents/MacOS/Blender",
+          "installed_bytes": 934713497,
+          "downloads": [
+            {
+              "url": "https://download.blender.org/release/Blender5.2/blender-5.2.6-macos-arm64.dmg",
+              "sha256": "443a85db32d012141f7420a656f6eea6199a93e29fa32d306de087bb4b48abde",
+              "size": 346317787,
+              "unpack": "folder"
+            }
+          ]
+        },
+        "macos-x86_64": {
+          "runs": "Blender.app/Contents/MacOS/Blender",
+          "installed_bytes": 913903746,
+          "downloads": [
+            {
+              "url": "https://download.blender.org/release/Blender4.5/blender-4.5.18-macos-x64.dmg",
+              "sha256": "3a63826aa6611f00cfbd1dd6d5861af3c59559a45a7c233c53777b10924dee35",
+              "size": 339781312,
+              "unpack": "folder"
+            }
+          ]
+        },
+        "linux-x86_64": {
+          "runs": "blender-5.2.6-linux-x64/blender",
+          "installed_bytes": 1237817628,
+          "downloads": [
+            {
+              "url": "https://download.blender.org/release/Blender5.2/blender-5.2.6-linux-x64.tar.xz",
+              "sha256": "cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e",
+              "size": 384196244,
+              "unpack": "folder"
+            }
+          ]
+        }
+      }
+    }
   ]
 }

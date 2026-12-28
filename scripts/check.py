@@ -15,10 +15,10 @@ from pathlib import Path
 
 import build_index
 
-KINDS = {"runtime", "model"}
+KINDS = {"runtime", "model", "program"}
 TASKS = {"synthesis", "depth", "matte", "segmentation", "speech", "voice", "alignment", "diarization"}
 PLATFORMS = {"windows-x86_64", "macos-aarch64", "macos-x86_64", "linux-x86_64", "any"}
-UNPACKS = {"file", "zip", "tar.gz"}
+UNPACKS = {"file", "zip", "tar.gz", "folder"}
 
 # The one task each family does. The engine refuses a pack whose task and arch
 # disagree, so the catalogue refuses it first.
@@ -186,7 +186,7 @@ def check_download(d, where, p):
     p.want(where, count(d.get("size")), "a download has no size in bytes")
 
     unpack = d.get("unpack")
-    if not p.want(where, unpack in UNPACKS, f"unpack is {unpack!r}, not file, zip or tar.gz"):
+    if not p.want(where, unpack in UNPACKS, f"unpack is {unpack!r}, not file, zip, tar.gz or folder"):
         return dests
 
     if unpack == "file":
@@ -195,6 +195,9 @@ def check_download(d, where, p):
                   "unpack file needs a plain dest filename"):
             dests.append(dest)
         p.want(where, "entries" not in d, "unpack file must not carry entries")
+    elif unpack == "folder":
+        p.want(where, "dest" not in d and "entries" not in d,
+               "unpack folder must not carry dest or entries")
     else:
         entries = d.get("entries")
         if not p.want(where, isinstance(entries, dict) and entries,
@@ -282,14 +285,16 @@ def check_manifest(m, ids, p):
     if not p.want(where, not missing, f"missing keys: {', '.join(missing)}"):
         return
 
-    # A non-commercial pack is format 2, so a build that cannot ask about it first leaves it out.
+    # A non-commercial pack is format 2, so a build that cannot ask about it first leaves it
+    # out. A program is format 2 as well.
     nc = m.get("non_commercial", False)
     p.want(where, isinstance(nc, bool), "non_commercial is not true or false")
-    want = 2 if nc is True else 1
+    program = m["kind"] == "program"
+    want = 2 if nc is True or program else 1
     p.want(where, m["format"] == want, f"format is {m['format']!r}, not {want}")
     p.want(where, text(m["id"]) and ID.match(m["id"]) and len(m["id"]) <= 64,
            "id must be lowercase letters, digits and hyphens, 64 at most")
-    p.want(where, m["kind"] in KINDS, f"kind is {m['kind']!r}, not runtime or model")
+    p.want(where, m["kind"] in KINDS, f"kind is {m['kind']!r}, not runtime, model or program")
     for key in ("name", "version", "summary", "licence"):
         p.want(where, text(m[key]), f"{key} is empty")
     for key in ("notes", "licence_url", "homepage"):
@@ -322,6 +327,16 @@ def check_manifest(m, ids, p):
                 for d in downloads:
                     names += check_download(d, where, p)
                 dests += names
+                whole = [d for d in downloads if isinstance(d, dict) and d.get("unpack") == "folder"]
+                runs = block.get("runs")
+                if program:
+                    p.want(where, len(downloads) == len(whole) == 1, f"{key} needs one folder download")
+                    p.want(where, text(runs) and all(FILENAME.match(part) and part.strip(".")
+                                                     for part in runs.split("/")),
+                           f"{key} does not say what it runs")
+                    p.want(where, "installed_bytes" in block, f"{key} needs its installed size")
+                else:
+                    p.want(where, not whole and runs is None, f"{key} is not a program")
                 if "installed_bytes" in block:
                     p.want(where, count(block["installed_bytes"]), f"{key} has invalid installed_bytes")
                 if "cuda" in block:
@@ -342,9 +357,9 @@ def check_manifest(m, ids, p):
                         p.want(where, len({n.lower() for n in names}) == len(names),
                                "CUDA and runtime destinations must be distinct")
 
-    if m["kind"] == "runtime":
-        p.want(where, "model" not in m, "the runtime carries no model block")
-        p.want(where, requires == [], "the runtime requires nothing")
+    if m["kind"] in ("runtime", "program"):
+        p.want(where, "model" not in m, f"a {m['kind']} carries no model block")
+        p.want(where, requires == [], f"a {m['kind']} requires nothing")
     else:
         if p.want(where, "model" in m, "a model pack needs a model block"):
             check_model(m["model"], where, dests, p)
