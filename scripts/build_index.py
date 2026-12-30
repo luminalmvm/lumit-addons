@@ -1,7 +1,7 @@
 """Write index.json from the addon folders.
 
-The catalogue is nothing but the manifests. Every addons/<id>/addon.json goes into the
-list whole, so installing an addon is a copy of its entry into the folder.
+The catalogue is nothing but the manifests. Every addons/<id>/addon.json goes into one of
+the two lists whole, so installing an addon is a copy of its entry into the folder.
 """
 
 import json
@@ -25,7 +25,13 @@ def manifests(addons=ADDONS):
 
 
 def build(addons=ADDONS):
-    return {"format": 1, "addons": manifests(addons)}
+    found = manifests(addons)
+    # Versions of Lumit that cannot run a program never read this second list.
+    return {
+        "format": 1,
+        "addons": [m for m in found if m.get("kind") != "program"],
+        "programs": [m for m in found if m.get("kind") == "program"],
+    }
 
 
 def dump(index):
@@ -37,7 +43,7 @@ def main():
     index = build()
     with open(INDEX, "w", encoding="utf-8", newline="\n") as f:
         f.write(dump(index))
-    print(f"index.json: {len(index['addons'])} addons")
+    print(f"index.json: {len(index['addons']) + len(index['programs'])} addons")
 
 
 if __name__ == "__main__":

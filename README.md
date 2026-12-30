@@ -4,7 +4,8 @@ The catalogue of official addons for [Lumit](https://lumitlab.com).
 
 An addon is a large optional download Lumit never ships and never fetches on its own.
 The model runtime is shared. Each model pack has a licence and a manifest describing
-its files and task. Lumit works without any addons.
+its files and task. A program is a whole application Lumit runs in the background, such
+as the one that opens `.blend` files. Lumit works without any addons.
 
 Every model here analyses media on your own machine using the CPU or GPU.
 There is no account, no server and nothing metered. A model here produces
@@ -45,6 +46,10 @@ What gets in is an analysis model doing a supported task, under a licence anyone
 can read. Anything generative is refused. A pack under a non-commercial licence sets
 `"non_commercial": true` and `"format": 2`. Lumit asks before installing it, and builds
 too old to ask leave it out of the list.
+
+A program is `"kind": "program"` and `"format": 2`, with one `"unpack": "folder"` download
+for each platform, the program's path in `runs` and its size on disk in `installed_bytes`.
+It goes in the index's `programs` list, which builds that cannot run one never read.
 
 ## Staging a model release
 
